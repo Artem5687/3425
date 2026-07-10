@@ -1,0 +1,37 @@
+<script setup>
+import { ref } from 'vue';
+
+let  Tasklist = ref([
+  'Прочитать рпро переменные java.skript',
+  'Дописать таск лист',
+  'Прочитать про события во вьюждиес',
+  'написать кнопки для создания и удаления задач',
+  'раставить чек боксы чтобы можно отвечать задачи закрыте',
+])
+
+
+
+function changeText (newText) {
+  testTemp.value = newText
+}
+</script>
+
+
+
+
+<template>
+  <section class="testlist">
+    <h1 class="darova" v-for="item in Tasklist">
+      {{item }}
+    </h1>
+
+    <button>  </button>
+  </section>
+</template>
+
+
+
+
+<style scoped>
+
+</style>
