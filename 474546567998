@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Паша | Сайт-визитка</title>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-link">Главная</a>
+            <a href="#about" class="nav-link">О себе</a>
+            <a href="#hobby" class="nav-link">Хобби</a>
+            <a href="#skills" class="nav-link">Навыки</a>
+            <a href="#education" class="nav-link">Образование</a>
+            <a class="nav-link open-register" id="openModalBtn">📝 Регистрация</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Главная с фото -->
+        <div class="card" id="home">
+            <div class="profile">
+                <div class="profile-photo">
+                    <img src="photo.jpg" alt="Паша" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+                </div>
+                <div class="profile-info">
+                    <h1>🗿 Артём 🗿</h1>
+                    <p class="about-text" style="font-size: 20px;">18 лет | Белгород | БИК</p>
+                    <div class="hobby-grid" style="justify-content: flex-start; margin-top: 15px;">
+                        <span class="hobby-item">🎧 Музыка</span>
+                        <span class="hobby-item">🎨 Рисование</span>
+                        <span class="hobby-item">🧠 Комуникация</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- О себе -->
+        <div class="card" id="about">
+            <h2>🗿 О себе</h2>
+            <p class="about-text">Всем привет, меня зовут Артём. Мне нравится смотреть на бои в клетке. Сейчас я учусь в Белгородском индустриальном колледже.</p>
+        </div>
+
+        <!-- Хобби -->
+        <div class="card" id="hobby">
+            <h2>📺 Мои хобби</h2>
+            <p class="about-text">Я люблю играть на нервах своей девушке, иногда меня за это убивают. Еще мне нравится гулять ночью. В последнее время я стала изучать все органы человека, это очень круто!</p>
+            <div class="hobby-grid">
+                <span class="hobby-item">💻 Видеоигры</span>
+                <span class="hobby-item">🤼‍♂️ Спорт</span>
+                <span class="hobby-item">🎨 Рисование</span>
+                <span class="hobby-item">📚 Чтение</span>
+            </div>
+        </div>
+
+        <!-- Навыки -->
+        <div class="card" id="skills">
+            <h2>🏅 Мои навыки</h2>
+            <ul class="skills-list">
+                <li>Я неплохо коммуницирую с людьми, могу поддержать любой диалог.</li>
+                <li>У меня хорошо развито воображение.</li>
+                <li>Я обладаю хорошей усидчивостью и могу долго работать над какой-то задачей.</li>
+                <li>Я неплохо рисую.</li>
+                <li>Мне нравится смотреть ужастики.</li>
+            </ul>
+        </div>
+
+        <!-- Образование -->
+        <div class="card" id="education">
+            <h2> 🏛 Образование</h2>
+            <ul class="edu-list">
+                <li>Я учился в школе №37 г. Белгород.</li>
+                <li>У меня не красный аттестат, но очень неплохой балл.</li>
+                <li>Сейчас я учусь в Белгородском индустриальном колледже на Веб-разработчика.</li>
+                <li>В будущем планирую поступить на высшее в Белгороде.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Окно регистрации -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📝 Регистрация</h3>
+                <button class="close-btn" id="closeModalBtn">&times;</button>
+            </div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>Username (ник) *</label>
+                    <input type="text" id="username" placeholder="Введите ваш ник">
+                </div>
+                <div class="form-group">
+                    <label>E-mail *</label>
+                    <input type="email" id="email" placeholder="example@mail.com">
+                </div>
+                <div class="form-group">
+                    <label>Пароль *</label>
+                    <input type="password" id="password" placeholder="Минимум 6 символов">
+                </div>
+                <div class="form-group">
+                    <label>Подтверждение пароля *</label>
+                    <input type="password" id="confirm_password" placeholder="Повторите пароль">
+                </div>
+                <button type="submit" class="btn-register">Зарегистрироваться</button>
+            </form>
+            <div class="success-message" id="successMsg">
+                ✅ Регистрация прошла успешно! Добро пожаловать!
+            </div>
+            <div class="error-message" id="errorMsg">
+                ❌ Ошибка регистрации
+            </div>
+        </div>
+    </div>
+
+    <!-- Подвал с соцсетями -->
+    <footer class="footer">
+        <div class="social-links">
+            <a href="mailto:artemkrivchikov@gmail.com" class="social-link" title="Почта">📧</a>
+            <a href="https://vk.com/izymryd4007" class="social-link" title="ВК">💬</a>
+            <a href="tel:+79205662797" class="social-link" title="Телефон">📱</a>
+        </div>
+        <div class="copyright">
+            © 2026 Все права защищены.
+        </div>
+    </footer>
+
+    <script>
+        // Плавная прокрутка для навигации
+        document.querySelectorAll('.nav-link').forEach(link => {
+            if (link.getAttribute('href') && link.getAttribute('href').startsWith('#')) {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            }
+        });
+
+        // Модальное окно
+        const modal = document.getElementById('registerModal');
+        const openBtn = document.getElementById('openModalBtn');
+        const closeBtn = document.getElementById('closeModalBtn');
+
+        function openModal() {
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        openBtn.addEventListener('click', openModal);
+        closeBtn.addEventListener('click', closeModal);
+
+        // Закрытие при клике вне модального окна
+        window.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Закрытие по Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.style.display === 'flex') {
+                closeModal();
+            }
+        });
+
+        // Регистрация формы
+        const form = document.getElementById('registerForm');
+        const successMsg = document.getElementById('successMsg');
+        const errorMsg = document.getElementById('errorMsg');
+
+        function showMessage(type, message) {
+            if (type === 'success') {
+                successMsg.innerHTML = '✅ ' + message;
+                successMsg.style.display = 'block';
+                errorMsg.style.display = 'none';
+            } else {
+                errorMsg.innerHTML = '❌ ' + message;
+                errorMsg.style.display = 'block';
+                successMsg.style.display = 'none';
+            }
+            
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+                errorMsg.style.display = 'none';
+            }, 3000);
+        }
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirm = document.getElementById('confirm_password').value;
+            
+            if (username === '') {
+                showMessage('error', 'Пожалуйста, введите имя пользователя');
+                return;
+            }
+            
+            if (email === '') {
+                showMessage('error', 'Пожалуйста, введите email');
+                return;
+            }
+            
+            const emailPattern = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                showMessage('error', 'Введите корректный email');
+                return;
+            }
+            
+            if (password === '') {
+                showMessage('error', 'Пожалуйста, введите пароль');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showMessage('error', 'Пароль должен быть не менее 6 символов');
+                return;
+            }
+            
+            if (password !== confirm) {
+                showMessage('error', 'Пароли не совпадают');
+                return;
+            }
+            
+            showMessage('success', 'Регистрация прошла успешно! Добро пожаловать, ' + username + '!');
+            
+            document.getElementById('username').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('confirm_password').value = '';
+            
+            // Закрыть модальное окно через 2 секунды
+            setTimeout(() => {
+                closeModal();
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
